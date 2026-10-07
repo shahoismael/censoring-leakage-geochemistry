@@ -1,4 +1,6 @@
-# detection-limit-leakage
+# censoring-leakage-geochemistry
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22713065.svg)](https://doi.org/10.5281/zenodo.22713065)
 
 Code, results and figures for:
 
@@ -92,25 +94,37 @@ correct:
 
 Several outputs run against the paper's own framing and are kept as they are:
 
-- the censoring mask predicts **survey** at 0.978 and **concentration** at +0.016,
-  so the identity signal travels through substituted values rather than through the
-  mask supplied as a feature;
-- the pre-registered primary representation (isometric log-ratio) is outperformed
+- the censoring mask predicts **survey** at 0.978, but mask density predicts
+  **concentration** at only +0.016, and adding the full mask as features changes
+  leave-one-survey-out R² by −0.012 [−0.059, +0.003]; this points to the substituted
+  values, rather than the mask supplied as a feature, as the main route;
+- the pre-specified primary representation (isometric log-ratio) is outperformed
   under leave-one-survey-out by raw concentrations;
 - the within-survey discordant-pair test (E1c) fails, and is reported as a negative
   result with its mechanism rather than removed;
-- complete-case deletion is reported as infeasible at 43 predictors, not compared.
+- complete-case deletion over all 44 shared elements keeps 3 NASGL and 2 NGSA samples,
+  so it is reported as infeasible, not compared.
 
-Three reports also record design corrections made after seeing results — a GEMAS
-mask rule that discarded the most heavily censored elements, an E1d feature
-selection that was circular, and an acceptance gate that was unsatisfiable by
-construction. They are in the scripts' docstrings and in the printed reports.
+Four design corrections were made after seeing results — a GEMAS mask rule that
+discarded the most heavily censored elements, an E1d feature selection that was
+circular, an acceptance gate that was unsatisfiable by construction, and the
+falsification verdict, first required of every isometric log-ratio arm and then
+restricted to the primary arm (under the first rule the test fails, because the
+mask-feature control includes zero). They are in the scripts' docstrings, in the
+printed reports and in the paper.
 
 ---
 
 ## Citation
 
-`CITATION.cff` in this repository. Cite the tagged release, not `main`.
+Software and derived results: Hassen SI, Sulaiman DA. *Detection-limit censoring as a
+leakage channel in pooled continental geochemical surveys: analysis pipeline and
+derived results.* Zenodo. https://doi.org/10.5281/zenodo.22713065 (this DOI always
+resolves to the latest version). Machine-readable metadata are in `CITATION.cff`.
+Cite a tagged release, not `main`.
+
+Paper: Hassen SI, Sulaiman DA. *Spatial Cross-Validation Misses Censoring Leakage in
+Multi-Survey Geochemical Machine Learning.* Submitted.
 
 ## Licence
 

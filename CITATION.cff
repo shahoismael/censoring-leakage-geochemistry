@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "Detection-limit censoring as a leakage channel in pooled continental geochemical surveys: analysis pipeline and derived results"
+version: 1.1.0
+date-released: 2026-10-07
+doi: 10.5281/zenodo.22713065
+license: MIT
+repository-code: "https://github.com/shahoismael/censoring-leakage-geochemistry"
+type: software
+authors:
+  - family-names: Hassen
+    given-names: Shaho Ismael
+    orcid: "https://orcid.org/0000-0002-6403-7748"
+    affiliation: "Department of Chemical and Petrochemical Engineering, College of Engineering, Salahaddin University-Erbil"
+  - family-names: Sulaiman
+    given-names: Dashti Arif
+    orcid: "https://orcid.org/0009-0004-1212-7946"
+    affiliation: "Department of Chemical and Petrochemical Engineering, College of Engineering, Salahaddin University-Erbil"
+keywords:
+  - data leakage
+  - left-censored data
+  - detection limit
+  - spatial cross-validation
+  - geochemical surveys
+  - machine learning

@@ -303,6 +303,12 @@ def main():
     intervals = arm_intervals(scores, args.draws, rng)
     intervals.round(4).to_csv(os.path.join(RESULTS, '08_interval_by_arm.csv'),
                               index=False)
+    # Full-precision copies, so manuscript tables are rounded once from the
+    # unrounded values rather than twice from a 4-decimal file.
+    intervals.to_csv(os.path.join(RESULTS, '08_interval_by_arm_full_precision.csv'),
+                     index=False, float_format='%.10g')
+    scores.to_csv(os.path.join(RESULTS, '08_scores_per_element_full_precision.csv'),
+                  index=False, float_format='%.10g')
 
     inflation = inflation_per_element(scores)
     inflation_intervals = []
@@ -324,6 +330,9 @@ def main():
     # to disagree with this one about its own numbers.
     inflation_table.round(4).to_csv(
         os.path.join(RESULTS, '08_inflation_by_arm.csv'), index=False)
+    inflation_table.to_csv(
+        os.path.join(RESULTS, '08_inflation_by_arm_full_precision.csv'),
+        index=False, float_format='%.10g')
 
     # The affinity classes are the ones 04_transform.py froze the partition from,
     # read back rather than restated so the two cannot drift apart.

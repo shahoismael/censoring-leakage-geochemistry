@@ -2,7 +2,7 @@
 
 Code, results and figures for:
 
-> **Detection-Limit Censoring Inflates Reported Cross-Region Generalization in Pooled Geochemical Surveys: Limited Mitigation by Spatial Cross-Validation**
+> **Spatial Cross-Validation Misses Censoring Leakage in Multi-Survey Geochemical Machine Learning**
 
 Every survey reports concentrations against detection limits chosen by its own
 laboratory, so the pattern of non-detects belongs to the analytical protocol as much
@@ -15,8 +15,9 @@ Headline results, all reproducible from `code/`:
 | | |
 |---|---|
 | Censoring pattern classifies survey (no concentrations used) | 0.978 balanced accuracy, chance 0.333 |
-| Random minus leave-one-survey-out R², primary arm | +0.589 [+0.414, +0.771] |
-| Share of that gap recovered by spatial blocking | 0.7 % – 7.9 % |
+| Random minus leave-one-survey-out R², primary arm | +0.589 [+0.415, +0.771] |
+| Share of that gap recovered by spatial blocking | 4.5 % on the primary arm (2.0 % – 7.9 % across substantive arms) |
+| Simulation E0c: share of the gap added by censoring that spatial blocking recovers | 0.9 % (+0.008 [−0.009, +0.024] of +0.878 [+0.670, +1.110]) |
 | Inflation vs cross-survey detection-limit ratio | Spearman ρ = +0.379 [+0.135, +0.594] |
 | Cost of harmonising to a common floor | 16,138 resolved values discarded in GEMAS |
 
@@ -49,6 +50,7 @@ that states its own verdict, including when that verdict is a failure.
 00_ingest.py              raw survey files -> aligned concentration, mask and limit tables
 01_audit.py               detection-limit audit, discordant-pair test          [E0a, E1c]
 02_simulate.py            dose-response simulation, 2,000 repetitions          [E0b]
+02b_simulate_spatial_blocking.py  spatially structured simulation, blocked CV   [E0c]
 03_masks.py               mask as an identity channel, survival indicator      [E1a, E1b, E1d]
 03_figure_dose_response.py    Figure 1
 04_transform.py           pooled composition, frozen log-ratio geometry

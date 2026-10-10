@@ -16,6 +16,18 @@ authors:
     given-names: Dashti Arif
     orcid: "https://orcid.org/0009-0004-1212-7946"
     affiliation: "Department of Chemical and Petrochemical Engineering, College of Engineering, Salahaddin University-Erbil"
+  - family-names: Abdlrazaq
+    given-names: Ahmed Abdulfatah
+    orcid: "https://orcid.org/0000-0002-3054-045X"
+    affiliation: "Directorate of Information Technology, Salahaddin University-Erbil"
+  - family-names: Abdulkhader
+    given-names: Serwan Ibrahem
+    orcid: "https://orcid.org/0000-0003-1411-6322"
+    affiliation: "Department of Chemical and Petrochemical Engineering, College of Engineering, Salahaddin University-Erbil"
+  - family-names: Noori
+    given-names: Ekhlas Mohammed
+    orcid: "https://orcid.org/0009-0000-8998-3741"
+    affiliation: "Department of Software Engineering, College of Engineering, Salahaddin University-Erbil"
 keywords:
   - data leakage
   - left-censored data

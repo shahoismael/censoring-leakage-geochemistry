@@ -1,6 +1,6 @@
 # censoring-leakage-geochemistry
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22713065.svg)](https://doi.org/10.5281/zenodo.22713065)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22713065.svg)](https://doi.org/10.5281/zenodo.22713065) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97_Hugging_Face-censoring--leakage--geochemistry-yellow)](https://huggingface.co/datasets/shahoismael/censoring-leakage-geochemistry)
 
 Code, results and figures for:
 
@@ -117,13 +117,14 @@ printed reports and in the paper.
 
 ## Citation
 
-Software and derived results: Hassen SI, Sulaiman DA. *Detection-limit censoring as a
+Software and derived results: Hassen SI, Sulaiman DA, Abdlrazaq AA, Abdulkhader SI,
+Noori EM. *Detection-limit censoring as a
 leakage channel in pooled continental geochemical surveys: analysis pipeline and
 derived results.* Zenodo. https://doi.org/10.5281/zenodo.22713065 (this DOI always
 resolves to the latest version). Machine-readable metadata are in `CITATION.cff`.
 Cite a tagged release, not `main`.
 
-Paper: Hassen SI, Sulaiman DA. *Spatial Cross-Validation Misses Censoring Leakage in
+Paper: Hassen SI, Sulaiman DA, Abdlrazaq AA, Abdulkhader SI, Noori EM. *Spatial Cross-Validation Misses Censoring Leakage in
 Multi-Survey Geochemical Machine Learning.* Submitted.
 
 ## Licence

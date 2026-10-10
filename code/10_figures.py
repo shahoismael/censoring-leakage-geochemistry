@@ -4,25 +4,27 @@ Figures 2 and 3.
 Reads  ../05-results/figure_data/figure_2_inflation_vs_lod_ratio.csv
        ../05-results/figure_data/figure_3_protocol_comparison.csv
        ../05-results/08_inflation_vs_lod_ratio.csv  (for the reported rho)
-Writes ../06-figs/fig2_inflation_vs_detection_limit_ratio.{pdf,png}
-       ../06-figs/fig3_protocol_comparison.{pdf,png}
+Writes ../06-figs/fig3_inflation_vs_detection_limit_ratio.{pdf,png}
+       ../06-figs/fig2_protocol_comparison.{pdf,png}
        ../06-figs/fig2_data.csv, fig3_data.csv   (the plotted values, for captions)
 
-FIGURE 2 is the refutable one. Every element in the pre-registered primary arm is
+FIGURE 3 (the inflation scatter) is the refutable one. Every element in the pre-registered primary arm is
 drawn as its own point against its cross-survey detection-limit ratio, with the
 fitted trend over them. Raw points, never binned means: binning would hide the
 spread, and the spread is what lets a reader disagree. If the cloud is flat, the
 mechanism does not operate on these surveys whatever the simulation showed, and
 the figure must let that be seen rather than argued around.
 
-The y-axis is clipped for display only, because a handful of elements collapse to
-R2 far below the rest under leave-one-survey-out and would otherwise compress the
-region where all the evidence sits. Clipped points are drawn as open triangles at
-the boundary with their count stated, so nothing is silently removed - the
-alternative, a log or symlog axis, would make an unbounded-below quantity harder
-to read rather than easier.
+The y-axis of panel (a) is clipped for display only, because a handful of elements
+collapse to R2 far below the rest under leave-one-survey-out and would otherwise
+compress the region where all the evidence sits. Clipped points are drawn as open
+triangles at the boundary with their count stated, and panel (b) redraws every
+point at true position, so nothing is silently removed - the alternative, a log or
+symlog axis, would make an unbounded-below quantity harder to read rather than
+easier. The full-range view was an inset in an earlier version; inside a rising
+cloud an inset always sits on top of data, so it became its own panel.
 
-FIGURE 3 shows why spatial blocking is not the remedy. For each arm the three
+FIGURE 2 (the protocol comparison) shows why spatial blocking is not the remedy. For each arm the three
 protocols are drawn on one row, so the eye reads the distance between random and
 blocked against the distance between random and leave-one-survey-out. Those two
 distances ARE the result: the first is what the recommended fix recovers, the
@@ -115,7 +117,7 @@ def save(figure, stem):
     plt.close(figure)
 
 
-def figure_2():
+def inflation_vs_limit_ratio():
     points = read(os.path.join(FIGURE_DATA,
                                'figure_2_inflation_vs_lod_ratio.csv'))
     primary = points[(points.regime == PRIMARY_REGIME)
@@ -137,83 +139,91 @@ def figure_2():
     clipped = y > ceiling
     drawn = np.minimum(y, ceiling)
 
-    figure, axis = plt.subplots(figsize=(3.4, 3.0))
-    tidy(axis)
-    axis.axhline(0, color=INK_SOFT, linewidth=0.7, linestyle=(0, (4, 3)), zorder=1)
-    axis.scatter(x[~clipped], drawn[~clipped], s=26, facecolor=BLUE,
-                 edgecolor='white', linewidth=0.5, zorder=3, label='element')
-    if clipped.any():
-        axis.scatter(x[clipped], drawn[clipped], s=30, facecolor='none',
-                     edgecolor=BLUE, marker='^', linewidth=0.9, zorder=3)
-
     logx = np.log10(x)
     slope, intercept = np.polyfit(logx, y, 1)
     grid = np.linspace(logx.min(), logx.max(), 100)
-    axis.plot(10 ** grid, slope * grid + intercept, color=ORANGE, linewidth=1.4,
-              zorder=4, label='least-squares fit')
-
+    fit = 10 ** grid, slope * grid + intercept
     rho = pd.Series(logx).corr(pd.Series(y), method='spearman')
-    axis.set_xscale('log')
-    axis.set_xlabel('cross-survey detection-limit ratio (×)')
-    axis.set_ylabel('inflation:  $R^2_{\\mathrm{random}} - R^2_{\\mathrm{LOSO}}$')
-    axis.set_ylim(min(drawn.min(), 0) - 0.08, ceiling + 0.08)
-    # Bottom right, which is the quadrant the trend leaves empty: a rising cloud
-    # puts its points top-right and bottom-left, so any other corner covers data.
-    axis.annotate(f'Spearman $\\rho$ = {rho:+.2f}   n = {len(primary)}'
-                  + (f'\n{int(clipped.sum())} above {ceiling:.1f}, drawn at the edge;'
-                     f'\ninset shows all points at full range'
-                     if clipped.any() else ''),
-                  xy=(0.035, 0.975), xycoords='axes fraction',
-                  ha='left', va='top', color=INK, fontsize=7.5,
-                  linespacing=1.5)
 
-    # Full-range inset. The clipped points are the highest detection-limit ratios
-    # in the set, so they are also the highest-leverage observations for the fit.
-    # Drawing them only at the boundary leaves a reader unable to judge whether
-    # the trend rests on points they cannot see, which is a fair objection to any
-    # clipped scatter. The inset costs a corner and answers it.
+    # Two panels rather than an inset. The inset had to sit somewhere inside a
+    # rising cloud, and every position inside one covers data.
+    figure, (left, right) = plt.subplots(
+        1, 2, figsize=(6.9, 3.4), gridspec_kw={'width_ratios': [1.55, 1],
+                                               'wspace': 0.30})
+    # Reserve the legend strip before drawing. A figure legend hung below the
+    # axes without reserved space lands on top of the x-axis labels.
+    figure.subplots_adjust(left=0.085, right=0.985, top=0.92, bottom=0.28)
+
+    for axis in (left, right):
+        tidy(axis)
+        axis.axhline(0, color=INK_SOFT, linewidth=0.7, linestyle=(0, (4, 3)),
+                     zorder=1)
+        axis.plot(*fit, color=ORANGE, linewidth=1.4, zorder=4)
+        axis.set_xscale('log')
+        axis.set_xlabel('cross-survey detection-limit ratio (×)')
+
+    # (a) the working view, clipped, where the evidence sits.
+    left.scatter(x[~clipped], drawn[~clipped], s=26, facecolor=BLUE,
+                 edgecolor='white', linewidth=0.5, zorder=3)
     if clipped.any():
-        inset = axis.inset_axes([0.60, 0.06, 0.36, 0.30])
-        inset.scatter(x, y, s=9, facecolor=BLUE, edgecolor='none', alpha=0.75)
-        inset.plot(10 ** grid, slope * grid + intercept, color=ORANGE,
-                   linewidth=1.0)
-        inset.axhline(0, color=INK_SOFT, linewidth=0.5, linestyle=(0, (3, 3)))
-        inset.set_xscale('log')
-        inset.tick_params(labelsize=5.5, length=2, pad=1)
-        inset.set_title('full range', fontsize=6, color=INK_SOFT, pad=2)
-        for side in ('top', 'right'):
-            inset.spines[side].set_visible(False)
-        for side in ('left', 'bottom'):
-            inset.spines[side].set_color(INK_SOFT)
-            inset.spines[side].set_linewidth(0.5)
-        inset.set_facecolor(SURFACE)
+        left.scatter(x[clipped], drawn[clipped], s=30, facecolor='none',
+                     edgecolor=BLUE, marker='^', linewidth=0.9, zorder=3)
+    left.set_ylabel('inflation:  $R^2_{\\mathrm{random}} - R^2_{\\mathrm{LOSO}}$')
+
+    # Headroom above the clip boundary: the boundary markers carry element
+    # labels, and without a reserved band those labels sit on the spine.
+    floor = min(float(drawn.min()), 0.0)
+    span = ceiling - floor
+    left.set_ylim(floor - 0.06 * span, ceiling + 0.26 * span)
+    left.set_title('(a)  clipped for display', fontsize=8, color=INK,
+                   loc='left', pad=4)
+
+    # Statistics in the reserved band, clear of both the cloud and the fit.
+    left.annotate(f'Spearman $\\rho$ = {rho:+.2f}   n = {len(primary)}'
+                  + (f'\n{int(clipped.sum())} above {ceiling:.1f}, at the boundary'
+                     if clipped.any() else ''),
+                  xy=(0.03, 0.985), xycoords='axes fraction',
+                  ha='left', va='top', color=INK, fontsize=7.2, linespacing=1.45)
 
     # Direct labels on the extremes rather than a legend of 39 element names.
+    # Placed below their marker where the marker is at the boundary, so the
+    # label never runs into the reserved band or the panel title.
     for _, row in pd.concat([primary.nlargest(2, 'lod_ratio'),
                              primary.nsmallest(1, 'lod_ratio')]).iterrows():
-        axis.annotate(row.target,
-                      xy=(row.lod_ratio,
-                          min(row.inflation_random_minus_loso, ceiling)),
-                      xytext=(4, 4), textcoords='offset points',
-                      color=INK_SOFT, fontsize=6.8)
+        value = float(row.inflation_random_minus_loso)
+        at_boundary = value > ceiling
+        left.annotate(row.target,
+                      xy=(row.lod_ratio, min(value, ceiling)),
+                      xytext=(5, -9 if at_boundary else 5),
+                      textcoords='offset points',
+                      ha='left', va='top' if at_boundary else 'bottom',
+                      color=INK_SOFT, fontsize=6.8, zorder=5)
 
-    # Above the axes. A scatter with a rising trend has no free corner, and a
-    # legend placed in one covers the evidence the figure exists to show.
-    axis.legend(handles=[
+    # (b) every point at true position, so nobody has to take the clip on trust.
+    right.scatter(x, y, s=18, facecolor=BLUE, edgecolor='white',
+                  linewidth=0.4, zorder=3)
+    right.set_ylabel('same quantity, full range')
+    right.set_title('(b)  all 39 elements', fontsize=8, color=INK,
+                    loc='left', pad=4)
+
+    # One legend strip beneath both panels: no corner of either is free.
+    figure.legend(handles=[
         Line2D([], [], color=BLUE, marker='o', linestyle='none',
                markeredgecolor='white', markersize=5,
                label=f'element ({PRIMARY_REGIME}, {PRIMARY_REPRESENTATION.upper()})'),
         Line2D([], [], color=BLUE, marker='^', linestyle='none',
-               markerfacecolor='none', markersize=5, label='clipped for display'),
+               markerfacecolor='none', markersize=5,
+               label='clipped to the boundary in (a)'),
         Line2D([], [], color=ORANGE, linewidth=1.4, label='least-squares fit')],
-        loc='lower center', bbox_to_anchor=(0.5, 1.01), frameon=False,
-        ncol=2, handletextpad=0.4, columnspacing=1.2)
-    save(figure, 'fig2_inflation_vs_detection_limit_ratio')
-    primary.to_csv(os.path.join(FIGS, 'fig2_data.csv'), index=False)
+        loc='lower center', bbox_to_anchor=(0.5, 0.005), frameon=False,
+        ncol=3, handletextpad=0.4, columnspacing=1.8)
+
+    save(figure, 'fig3_inflation_vs_detection_limit_ratio')
+    primary.to_csv(os.path.join(FIGS, 'fig3_data.csv'), index=False)
     return len(primary), float(rho), int(clipped.sum())
 
 
-def figure_3():
+def protocol_comparison():
     arms = read(os.path.join(FIGURE_DATA, 'figure_3_protocol_comparison.csv'))
     arms = arms[arms.model == 'xgb_regression'].copy()
     arms['arm'] = arms.regime + ' / ' + arms.representation.str.upper()
@@ -261,18 +271,18 @@ def figure_3():
                          for colour, marker, name in PROTOCOL_STYLE.values()],
                 loc='lower center', bbox_to_anchor=(0.5, 1.01),
                 frameon=False, ncol=3, handletextpad=0.4, columnspacing=1.4)
-    save(figure, 'fig3_protocol_comparison')
-    arms.to_csv(os.path.join(FIGS, 'fig3_data.csv'), index=False)
+    save(figure, 'fig2_protocol_comparison')
+    arms.to_csv(os.path.join(FIGS, 'fig2_data.csv'), index=False)
     return len(order)
 
 
 def main():
-    n_points, rho, n_clipped = figure_2()
-    n_arms = figure_3()
-    print(f'fig2: {n_points} elements on the primary arm, Spearman rho {rho:+.3f}, '
+    n_points, rho, n_clipped = inflation_vs_limit_ratio()
+    n_arms = protocol_comparison()
+    print(f'fig3: {n_points} elements on the primary arm, Spearman rho {rho:+.3f}, '
           f'{n_clipped} clipped for display')
-    print(f'fig3: {n_arms} arms x 3 protocols')
-    print(f'written to 06-figs/: fig2_inflation_vs_detection_limit_ratio.pdf/.png, '
+    print(f'fig2: {n_arms} arms x 3 protocols')
+    print(f'written to 06-figs/: fig3_inflation_vs_detection_limit_ratio.pdf/.png, '
           f'fig3_protocol_comparison.pdf/.png, fig2_data.csv, fig3_data.csv')
 
 

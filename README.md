@@ -27,11 +27,26 @@ Headline results, all reproducible from `code/`:
 
 ## Data is not in this repository
 
-The three surveys are third-party releases under their own terms and are not
-redistributed here. Obtain them from the original providers:
+The surveys are third-party releases and are not redistributed here. Download them
+from the providers and check each file against its SHA-256:
 
-| Survey | Source |
-|---|---|
+| Survey | File | Source | SHA-256 |
+|---|---|---|---|
+| NASGL (USA, A horizon) | `NASGL/Appendix_3b_Ahorizon_18Sept2013.txt` | https://doi.org/10.3133/ds801 | `462821c1164b5b4c27905a3ea62a22fa3f6172da09125d8f80ec5b2f6a69a202` |
+| NGSA (Australia) | `NGSA/Rec2011_020_110706.csv` | https://doi.org/10.11636/Record.2011.020 | `d9fa6d5b92642c56cc0b1ea7cc1ca22b763cde283cb71dc7194004a005f87812` |
+| GEMAS (Europe, Ap aqua regia) | `GEMAS/GEMAS_Ap_AquaRegia_XRF.csv` | EuroGeoSurveys Geochemistry Expert Group | `3d1cfc4e4ef8ea2de5da9efc8937933ee28d245418a768230441c8407b7782d4` |
+| PWGD v2.3 (censored file) | `PWGD_v23/USGSPWDBv2.3c.csv` | https://doi.org/10.5066/F7J964W8 | `8fbb3f5aaf8a08ec9a9963f469a63bfdb287b9eab2ad88ae2e7191b4976f2217` |
+| PWGD v2.3 (non-detects deleted) | `PWGD_v23/USGSPWDBv2.3n.csv` | https://doi.org/10.5066/F7J964W8 | `c9f3c23d1965e4be0ec9cac58b9e4e3f1a091b5177eb4cbaeeec674020e1f9f0` |
+| PWGD v3.0 | `PWGD/USGS_NPWGDv3_excel.xlsx` | https://doi.org/10.5066/P9DSRCZJ | `f201cdfdab7e3a29b4e3422a74af8e116db347730a4e0e00e0e11c53d17f7c79` |
+
+Check a file in PowerShell with `Get-FileHash <file> -Algorithm SHA256`.
+
+Folder layout: the scripts in `code/` read from `../02-datasets/` and write to
+`../05-results/`. Create those two folders next to `code/` and place the files above
+under `02-datasets/`. The published outputs are in `results/` of this repository.
+`00_ingest.py` reports exactly what it found and fails loudly rather than guessing.
+
+---|---|
 | NASGL (USA, A horizon) | USGS Data Series 801, Appendix 3 |
 | NGSA (Australia) | Geoscience Australia Record 2011/020 |
 | GEMAS (Europe, Ap aqua regia) | EuroGeoSurveys Geochemistry Expert Group |

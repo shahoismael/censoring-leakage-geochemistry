@@ -1,0 +1,36 @@
+E0d block-size sweep
+generated: 2026-12-05 20:29:24
+config: {"seed": 20261006, "n_surveys": 3, "n_per_survey": 1200, "n_elements": 20, "n_reps": 100, "disparity": [0.0, 0.5, 0.95], "base_censor": 0.05, "target_element": 0, "region_size": 100.0, "field_range": 10.0, "field_weight": 0.5, "n_fourier": 200, "block_size": 25.0, "bootstrap_draws": 2000, "block_sizes": [10.0, 25.0, 50.0, 75.0]}
+repetitions: 300
+
+Reproduction of E0c on 300 shared repetitions: largest absolute difference in pooled, LOSO and size-25 blocked R2 = 4.17e-08 (PASS; tolerance 1e-6, multithreaded gradient boosting differs in the last digits between runs).
+
+Medians over repetitions, bootstrap 95% interval on the median.
+
+BLOCKING RECOVERY BY DISPARITY AND BLOCK SIZE (pooled minus blocked R2)
+  disparity 0.00  block    10  +0.034 [+0.025, +0.041]  of gap +0.123  ( 27.3 %)  surveys in test 3
+  disparity 0.00  block    25  +0.088 [+0.079, +0.096]  of gap +0.123  ( 71.1 %)  surveys in test 3
+  disparity 0.00  block    50  +0.109 [+0.096, +0.123]  of gap +0.123  ( 88.7 %)  surveys in test 3
+  disparity 0.00  block    75  +0.120 [+0.111, +0.135]  of gap +0.123  ( 97.8 %)  surveys in test 3
+  disparity 0.50  block    10  +0.036 [+0.027, +0.043]  of gap +0.189  ( 18.9 %)  surveys in test 3
+  disparity 0.50  block    25  +0.104 [+0.086, +0.114]  of gap +0.189  ( 55.2 %)  surveys in test 3
+  disparity 0.50  block    50  +0.137 [+0.121, +0.149]  of gap +0.189  ( 72.5 %)  surveys in test 3
+  disparity 0.50  block    75  +0.154 [+0.132, +0.164]  of gap +0.189  ( 81.6 %)  surveys in test 3
+  disparity 0.95  block    10  +0.032 [+0.026, +0.047]  of gap +1.001  (  3.2 %)  surveys in test 3
+  disparity 0.95  block    25  +0.096 [+0.081, +0.108]  of gap +1.001  (  9.5 %)  surveys in test 3
+  disparity 0.95  block    50  +0.153 [+0.134, +0.169]  of gap +1.001  ( 15.3 %)  surveys in test 3
+  disparity 0.95  block    75  +0.158 [+0.140, +0.180]  of gap +1.001  ( 15.8 %)  surveys in test 3
+
+CENSORING-ATTRIBUTABLE PART (max disparity minus zero disparity)
+  inflation added by censoring  +0.878 [+0.686, +1.094]
+  block    10: blocking recovers -0.001 [-0.012, +0.015]  =  -0.1 % of it
+  block    25: blocking recovers +0.008 [-0.008, +0.024]  =   0.9 % of it
+  block    50: blocking recovers +0.044 [+0.018, +0.068]  =   5.0 % of it
+  block    75: blocking recovers +0.038 [+0.015, +0.064]  =   4.3 % of it
+
+Reading: survey regions are 100 wide. Blocks smaller than a survey leave
+parts of the same survey on both sides of the split; the limit of the
+sweep, one block per survey, is leave-one-survey-out itself.
+
+Rules and parameters were fixed before the full run; the smoke run is a
+wiring check only and is not used to tune anything.

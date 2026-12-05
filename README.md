@@ -4,7 +4,7 @@
 
 Code, results and figures for:
 
-> **Spatial Cross-Validation Misses Censoring Leakage in Multi-Survey Geochemical Machine Learning**
+> **Spatial Cross-Validation Misses Detection-Limit Censoring Leakage in Multi-Survey Geochemical Machine Learning**
 
 Every survey reports concentrations against detection limits chosen by its own
 laboratory, so the pattern of non-detects belongs to the analytical protocol as much
@@ -20,6 +20,7 @@ Headline results, all reproducible from `code/`:
 | Random minus leave-one-survey-out R², primary arm | +0.589 [+0.415, +0.771] |
 | Share of that gap recovered by spatial blocking | 4.5 % on the primary arm (2.0 % – 7.9 % across substantive arms) |
 | Simulation E0c: share of the gap added by censoring that spatial blocking recovers | 0.9 % (+0.008 [−0.009, +0.024] of +0.878 [+0.670, +1.110]) |
+| Simulation E0d: same share with blocks 10, 25, 50 and 75 wide (survey width 100) | at most 5.0 % (+0.044 [+0.018, +0.068] at width 50) |
 | Inflation vs cross-survey detection-limit ratio | Spearman ρ = +0.379 [+0.135, +0.594] |
 | Cost of harmonising to a common floor | 16,138 resolved values discarded in GEMAS |
 
@@ -46,16 +47,6 @@ Folder layout: the scripts in `code/` read from `../02-datasets/` and write to
 under `02-datasets/`. The published outputs are in `results/` of this repository.
 `00_ingest.py` reports exactly what it found and fails loudly rather than guessing.
 
----|---|
-| NASGL (USA, A horizon) | USGS Data Series 801, Appendix 3 |
-| NGSA (Australia) | Geoscience Australia Record 2011/020 |
-| GEMAS (Europe, Ap aqua regia) | EuroGeoSurveys Geochemistry Expert Group |
-| PWGD v2.3c / v2.3n | USGS Produced Waters Geochemical Database |
-
-Place them under `02-datasets/` following the layout in `code/code-plan.md`, then
-run the pipeline from `code/`. `00_ingest.py` reports exactly what it found and
-fails loudly rather than guessing.
-
 ---
 
 ## Running the pipeline
@@ -68,6 +59,7 @@ that states its own verdict, including when that verdict is a failure.
 01_audit.py               detection-limit audit, discordant-pair test          [E0a, E1c]
 02_simulate.py            dose-response simulation, 2,000 repetitions          [E0b]
 02b_simulate_spatial_blocking.py  spatially structured simulation, blocked CV   [E0c]
+02c_simulate_block_size_sweep.py  block-size sweep, 10 to 75 (survey width 100)   [E0d]
 03_masks.py               mask as an identity channel, survival indicator      [E1a, E1b, E1d]
 03_figure_dose_response.py    Figure 1
 04_transform.py           pooled composition, frozen log-ratio geometry
@@ -85,7 +77,19 @@ checkpoints every fold, so an interrupted run resumes with the same command.
 `07_pipeline_selftest.py` takes minutes and should pass before you start it.
 
 Requires Python 3.10+, `numpy`, `pandas`, `scipy`, `scikit-learn`, `xgboost`,
-`matplotlib`, and `pyarrow` if you want Parquet rather than gzipped CSV.
+`matplotlib`, and `pyarrow` if you want Parquet rather than gzipped CSV. The exact
+versions used for the published results are pinned in `requirements.txt`:
+
+```
+pip install -r requirements.txt
+```
+
+---
+
+## What each output file contains
+
+`DATA_DICTIONARY.md` describes every file in `results/` and `figures/`, every
+column, and its unit. Concentrations and detection limits are in mg/kg throughout.
 
 ---
 
@@ -132,15 +136,14 @@ printed reports and in the paper.
 
 ## Citation
 
-Software and derived results: Hassen SI, Sulaiman DA, Abdlrazaq AA, Abdulkhader SI,
-Noori EM. *Detection-limit censoring as a
+Software and derived results: Hassen SI, Sulaiman DA, Abdulkhader SI. *Detection-limit censoring as a
 leakage channel in pooled continental geochemical surveys: analysis pipeline and
 derived results.* Zenodo. https://doi.org/10.5281/zenodo.22713065 (this DOI always
 resolves to the latest version). Machine-readable metadata are in `CITATION.cff`.
 Cite a tagged release, not `main`.
 
-Paper: Hassen SI, Sulaiman DA, Abdlrazaq AA, Abdulkhader SI, Noori EM. *Spatial Cross-Validation Misses Censoring Leakage in
-Multi-Survey Geochemical Machine Learning.* Submitted.
+Paper: Hassen SI, Sulaiman DA, Abdulkhader SI. *Spatial Cross-Validation Misses Detection-Limit
+Censoring Leakage in Multi-Survey Geochemical Machine Learning.* Submitted to Royal Society Open Science.
 
 ## Licence
 

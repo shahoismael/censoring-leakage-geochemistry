@@ -74,7 +74,9 @@ PROTOCOL_STYLE = {
 }
 
 plt.rcParams.update({
-    'font.family': 'DejaVu Sans',
+    'font.family': 'serif',
+    'font.serif': ['Times New Roman', 'Times', 'DejaVu Serif'],
+    'mathtext.fontset': 'stix',
     'font.size': 8,
     'axes.labelsize': 8.5,
     'axes.titlesize': 9,
@@ -93,7 +95,7 @@ plt.rcParams.update({
     'pdf.fonttype': 42,
     'ps.fonttype': 42,
     'savefig.bbox': 'tight',
-    'savefig.dpi': 300,
+    'savefig.dpi': 600,
 })
 
 
@@ -226,7 +228,7 @@ def inflation_vs_limit_ratio():
 def protocol_comparison():
     arms = read(os.path.join(FIGURE_DATA, 'figure_3_protocol_comparison.csv'))
     arms = arms[arms.model == 'xgb_regression'].copy()
-    arms['arm'] = arms.regime + ' / ' + arms.representation.str.upper()
+    arms['arm'] = arms.regime.str.replace('_', ' ') + ' / ' + arms.representation.str.upper()
 
     order = (arms[arms.protocol == 'loso']
              .sort_values('r2_median').arm.tolist())

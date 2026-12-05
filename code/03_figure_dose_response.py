@@ -3,7 +3,7 @@ Figure 1 - E0b dose-response.
 
 Reads  ../05-results/E0b_dose_response.csv
 Writes ../06-figs/fig1_dose_response.pdf   (vector, for submission)
-       ../06-figs/fig1_dose_response.png   (300 dpi, for drafts)
+       ../06-figs/fig1_dose_response.png   (600 dpi, Times New Roman, journal submission)
        ../06-figs/fig1_dose_response_data.csv  (the plotted values, for the caption)
 
 Panel (a) one quantity: how well the censoring mask alone identifies the survey.
@@ -41,7 +41,9 @@ ORANGE = '#eb6834'    # slot 2
 AQUA = '#1baf7a'      # slot 3
 
 plt.rcParams.update({
-    'font.family': 'DejaVu Sans',
+    'font.family': 'serif',
+    'font.serif': ['Times New Roman', 'Times', 'DejaVu Serif'],
+    'mathtext.fontset': 'stix',
     'font.size': 8,
     'axes.labelsize': 8.5,
     'axes.titlesize': 9,
@@ -149,7 +151,7 @@ def main():
 
     fig.align_ylabels([ax_a, ax_b])
     fig.savefig(os.path.join(FIGS, 'fig1_dose_response.pdf'), bbox_inches='tight')
-    fig.savefig(os.path.join(FIGS, 'fig1_dose_response.png'), dpi=300, bbox_inches='tight')
+    fig.savefig(os.path.join(FIGS, 'fig1_dose_response.png'), dpi=600, bbox_inches='tight')
 
     cols = ['disparity', 'censor_rate', 'auc_mask', 'auc_mask_lo', 'auc_mask_hi',
             'r2_within', 'r2_pooled', 'r2_loso', 'inflation',

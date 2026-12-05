@@ -136,9 +136,7 @@ printed reports and in the paper.
 
 ## Citation
 
-Software and derived results: Hassen SI, Sulaiman DA, Abdulkhader SI. *Detection-limit censoring as a
-leakage channel in pooled continental geochemical surveys: analysis pipeline and
-derived results.* Zenodo. https://doi.org/10.5281/zenodo.22713065 (this DOI always
+Software and derived results: Hassen SI, Sulaiman DA, Abdulkhader SI. *Spatial Cross-Validation Misses Detection-Limit Censoring Leakage in Multi-Survey Geochemical Machine Learning: Code and Derived Results.* Zenodo. https://doi.org/10.5281/zenodo.22713065 (this DOI always
 resolves to the latest version). Machine-readable metadata are in `CITATION.cff`.
 Cite a tagged release, not `main`.
 

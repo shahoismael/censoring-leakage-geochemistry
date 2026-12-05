@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
-title: "Detection-limit censoring as a leakage channel in pooled continental geochemical surveys: analysis pipeline and derived results"
+title: "Spatial Cross-Validation Misses Detection-Limit Censoring Leakage in Multi-Survey Geochemical Machine Learning: Code and Derived Results"
 version: 1.2.0
 date-released: 2026-12-05
 doi: 10.5281/zenodo.22713065
